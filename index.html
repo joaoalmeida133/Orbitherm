@@ -95,6 +95,19 @@ ol.refs li{margin-bottom:8px}
 footer{background:var(--space);color:#a9b5bf;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 .scroll{overflow-x:auto}
+.trlbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px clamp(14px,2.5vw,28px) 16px;margin-top:24px}
+.trl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.trl span{display:block;font-size:14px;color:var(--mute)}
+.lad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.lad i,.k{font-style:normal;text-align:center;font-size:13px;font-weight:600;padding:6px 0;border-radius:6px;background:light-dark(#eef1eb,#0f161e);color:var(--mute)}
+.lad i.on,.k.on{background:var(--green);color:#10200a}.lad i.now,.k.now{background:var(--heat);color:#fff}.lad i.done,.k.done{background:light-dark(#c9d6bd,#33452a);color:var(--ink)}
+.k{display:inline-block;width:18px;height:12px;padding:0;vertical-align:middle;border-radius:3px}
+.risks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.risks div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px}
+.risks b{display:block;margin-bottom:4px}
+.basis{columns:2 300px;column-gap:32px;font-size:15px;color:var(--mute);padding-left:1.1em;margin-top:18px}
+.basis li{margin-bottom:8px;break-inside:avoid}
+@media(max-width:600px){.trl{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.hero .hg,.grid2,.calc{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.row,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 5.5em}table{font-size:13px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
@@ -108,15 +121,15 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 <body>
 <nav aria-label="Secções"><div class="wrap">
 <b>ORBITHERM</b>
-<a href="#problema">Problema</a><a href="#solucao">Solução</a><a href="#calculadora">Calculadora</a><a href="#objetivos">Objetivos</a><a href="#plano">Plano</a><a href="#impacto">Impacto</a><a href="#orcamento">Orçamento</a><a href="#equipa">Equipa</a><a href="#referencias">Referências</a>
+<a href="#problema">Problema</a><a href="#solucao">Solução</a><a href="#calculadora">Calculadora</a><a href="#maturidade">Maturidade</a><a href="#objetivos">Objetivos</a><a href="#plano">Plano</a><a href="#impacto">Impacto</a><a href="#orcamento">Orçamento</a><a href="#equipa">Equipa</a><a href="#referencias">Referências</a>
 </div></nav>
 
 <header class="band hero">
 <div class="wrap hg">
 <div>
 <h1><span>Projeto de investigação e inovação · Grupo 12 · SEM 2026/2027</span>Um módulo térmico autónomo para data centers orbitais de IA</h1>
-<p>No espaço há energia solar quase contínua, mas não há ar para arrefecer. Todo o calor dos processadores tem de sair por radiação. O ORBITHERM dimensiona, testa e controla com IA o sistema térmico de um módulo de referência de 1 MW.</p>
-<div class="chips"><span>36 meses</span><span>Bancada de 10 kW e painel de 2 kW em vácuo</span><span>TRL 2 a 3 → TRL 4 e 5</span><span>1,36 M€</span></div>
+<p>Em órbita, a energia solar é praticamente contínua, mas não existe ar que permita o arrefecimento. Todo o calor gerado pelos processadores tem de ser emitido por radiação. O ORBITHERM propõe dimensionar, validar experimentalmente e controlar por inteligência artificial o sistema térmico de um módulo de referência de 1 MW.</p>
+<div class="chips"><span>36 meses, de fev. 2027 a jan. 2030</span><span>Bancada de 10 kW e painel radiador de 2 kW</span><span>Maturidade: TRL 2 → TRL 4</span><span>1,34 M€</span></div>
 </div>
 <div class="art" role="img" aria-label="Ilustração do módulo orbital: painéis solares à esquerda, núcleo de computação ao centro e radiadores à direita a emitir calor para o espaço, com a Terra em baixo">
 <svg viewBox="0 0 640 440">
@@ -140,7 +153,7 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 <g stroke="#0a1019" stroke-opacity=".25"><path d="M440 110v72M480 110v72M520 110v72M560 110v72M440 218v72M480 218v72M520 218v72M560 218v72"/></g></g>
 <g class="wave" stroke="#f39a52" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M430 96 q10 -14 20 0 t20 0"/><path d="M510 96 q10 -14 20 0 t20 0"/><path d="M470 76 q10 -14 20 0 t20 0"/><path d="M430 306 q10 14 20 0 t20 0"/><path d="M510 306 q10 14 20 0 t20 0"/></g>
 <g font-family="Inter,sans-serif" font-size="15" fill="#e8ede4" font-weight="600">
-<text x="40" y="118">Energia solar</text><text x="250" y="148">Computação IA</text><text x="436" y="342">Radiadores 320 a 350 K</text></g>
+<text x="40" y="118">Energia solar</text><text x="250" y="148">Computação IA</text><text x="436" y="342">Radiadores 320 a 340 K</text></g>
 </svg>
 </div>
 </div>
@@ -154,31 +167,31 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 
 <section class="band" id="problema"><div class="wrap grid2">
 <div>
-<h2>O problema: o calor não tem para onde ir</h2>
-<p class="lead">A inteligência artificial está a duplicar o consumo elétrico dos data centers. A Agência Internacional de Energia projeta cerca de 945 TWh em 2030, pouco mais do que o consumo atual do Japão.</p>
-<p>Por isso, a Comissão Europeia, a Google e empresas como a Starcloud estudam levar a computação para órbita, onde a energia solar é quase contínua e não é preciso água para arrefecer.</p>
+<h2>O problema: um calor sem escapatória</h2>
+<p class="lead">A inteligência artificial está a duplicar o consumo elétrico dos data centers. A Agência Internacional de Energia projeta cerca de 945 TWh em 2030, valor que excede ligeiramente o consumo atual do Japão.</p>
+<p>Perante este cenário, a Comissão Europeia, a Google e empresas como a Starcloud estudam a transferência da computação para órbita, onde a energia solar é praticamente contínua e o arrefecimento dispensa o consumo de água.</p>
 </div>
 <div>
-<h3>Mas no vácuo não há convecção</h3>
-<p>O calor só sai por radiação, e a área de radiador cresce depressa com a potência. Hoje, a maior instalação em órbita, a Estação Espacial Internacional, rejeita até 70 kW. Um módulo de 1 MW precisa de cerca de catorze vezes mais.</p>
-<p>A gestão térmica já limita as primeiras demonstrações: o satélite de teste da Google, lançado em 2026, só corre o modelo de IA em períodos de 15 minutos por causa do calor.</p>
+<h3>No vácuo, porém, não há convecção</h3>
+<p>O calor apenas pode ser rejeitado por radiação, e a área de radiador necessária cresce rapidamente com a potência. A maior instalação em órbita, a Estação Espacial Internacional, rejeita até 70 kW. Um módulo de 1 MW exige cerca de catorze vezes esse valor.</p>
+<p>A gestão térmica condiciona já as primeiras demonstrações: o satélite de ensaio da Google, lançado em 2026, executa o modelo de IA apenas em períodos de 15 minutos, por restrições térmicas.</p>
 </div>
 </div></section>
 
 <section class="band alt" id="solucao"><div class="wrap">
-<h2>A solução: quatro ideias num só módulo</h2>
-<p class="lead">O ORBITHERM integra num sistema à escala do megawatt tecnologias que hoje existem de forma isolada.</p>
+<h2>A solução: quatro princípios num único módulo</h2>
+<p class="lead">O ORBITHERM reúne, num sistema à escala do megawatt, tecnologias que até hoje foram desenvolvidas de forma isolada.</p>
 <div class="cards">
-<div class="card"><span class="n">Arrefecer na origem</span><h3>Placas frias e circuito bombeado</h3><p>O fluido retira o calor diretamente dos processadores e mantém as junções abaixo de 85 °C.</p></div>
-<div class="card"><span class="n">Radiar mais quente</span><h3>Radiadores de duas faces a 320 a 350 K</h3><p>A potência radiada cresce com a quarta potência da temperatura. A área desce para 650 a 930 m² por MW.</p></div>
-<div class="card"><span class="n">Guardar o calor</span><h3>Armazenamento com PCM</h3><p>Materiais de mudança de fase absorvem picos de carga e o calor é reutilizado para aquecer baterias e componentes.</p></div>
-<div class="card"><span class="n">Decidir com IA</span><h3>Controlo autónomo</h3><p>Um controlador preditivo, treinado num gémeo digital, coordena carga computacional, caudais e temperatura.</p></div>
+<div class="card"><span class="n">Captar o calor na origem</span><h3>Placas frias e circuito bombeado</h3><p>O fluido de arrefecimento extrai o calor diretamente dos processadores e mantém as junções abaixo de 85 °C.</p></div>
+<div class="card"><span class="n">Radiar a temperatura elevada</span><h3>Radiadores de duas faces a 320 a 340 K</h3><p>A potência radiada é proporcional à quarta potência da temperatura, pelo que a área necessária desce para 730 a 930 m² por MW. O limite de 340 K decorre da temperatura máxima admissível nos processadores.</p></div>
+<div class="card"><span class="n">Armazenar e reutilizar</span><h3>Armazenamento com PCM</h3><p>Materiais de mudança de fase absorvem os picos de carga, e o calor armazenado é reutilizado no aquecimento de baterias e componentes.</p></div>
+<div class="card"><span class="n">Decidir com inteligência artificial</span><h3>Controlo autónomo</h3><p>Um controlador preditivo, treinado num gémeo digital, coordena em simultâneo a carga computacional, os caudais e a temperatura.</p></div>
 </div>
 </div></section>
 
 <section class="band" id="calculadora"><div class="wrap">
-<h2>Experimente: quanto radiador é preciso?</h2>
-<p class="lead">Lei de Stefan Boltzmann, A = Q / (n · ε · σ · T⁴), sem cargas solares nem albedo. Mude a temperatura e veja porque é que radiar mais quente é a chave do projeto.</p>
+<h2>Simulador: que área de radiador é necessária?</h2>
+<p class="lead">Lei de Stefan Boltzmann: A = Q / [n · (ε · σ · T⁴ − q)], em que q representa o calor absorvido da Terra e do Sol. Ao variar a temperatura, fica evidente a razão pela qual radiar a temperatura mais elevada é a chave do projeto. Em órbita baixa, q pode atingir algumas centenas de W/m² se o radiador não estiver devidamente orientado.</p>
 <div class="calc">
 <div>
 <label for="t">Temperatura do radiador <output id="tv"></output></label>
@@ -187,6 +200,8 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 <input id="e" type="range" min="0.70" max="0.95" step="0.01" value="0.90">
 <label for="q">Calor a rejeitar <output id="qv"></output></label>
 <input id="q" type="range" min="0.1" max="10" step="0.1" value="1">
+<label for="g">Carga ambiental absorvida por face <output id="gv"></output></label>
+<input id="g" type="range" min="0" max="250" step="5" value="0">
 <label id="fl">Faces radiantes</label>
 <div class="seg" role="group" aria-labelledby="fl"><button type="button" data-f="1" aria-pressed="false">1 face</button><button type="button" data-f="2" aria-pressed="true">2 faces</button></div>
 </div>
@@ -194,67 +209,89 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 <div class="big" id="area"></div>
 <p id="eq" style="margin-top:8px;color:var(--mute)"></p>
 <div class="bars" id="bars"></div>
-<p class="note">Referência: 1 MW, uma face a 300 K, ε = 0,9. Um campo de futebol tem cerca de 7140 m².</p>
+<p class="note">Referência: uma face a 300 K, ε = 0,9 e sem cargas ambientais. Um campo de futebol tem cerca de 7140 m².</p>
 </div>
 </div>
+</div></section>
+
+<section class="band" id="maturidade"><div class="wrap">
+<h2>Maturidade tecnológica</h2>
+<p class="lead">O TRL (Technology Readiness Level) mede a maturidade de uma tecnologia numa escala de 1, correspondente à ideia, a 9, correspondente à utilização real em missão. Os componentes do ORBITHERM existem já isoladamente. O desafio reside na sua integração à escala do megawatt.</p>
+<div class="trlbox"><div class="trl"><div><b>Placas frias com circuito líquido</b><span>Em uso em data centers terrestres de IA</span></div><div class="lad" aria-label="TRL 9 a 9"><i class="done">1</i><i class="done">2</i><i class="done">3</i><i class="done">4</i><i class="done">5</i><i class="done">6</i><i class="done">7</i><i class="done">8</i><i class="done">9</i></div></div><div class="trl"><div><b>Radiadores desdobráveis de baixa potência</b><span>Em voo, até alguns kW por satélite</span></div><div class="lad" aria-label="TRL 9 a 9"><i class="done">1</i><i class="done">2</i><i class="done">3</i><i class="done">4</i><i class="done">5</i><i class="done">6</i><i class="done">7</i><i class="done">8</i><i class="done">9</i></div></div><div class="trl"><div><b>Painel radiador de alta temperatura</b><span>Ensaiado em vácuo térmico no projeto</span></div><div class="lad" aria-label="TRL 3 a 5"><i class="">1</i><i class="">2</i><i class="now">3</i><i class="on">4</i><i class="on">5</i><i class="">6</i><i class="">7</i><i class="">8</i><i class="">9</i></div></div><div class="trl"><div><b>Sistema térmico integrado de 1 MW com controlo por IA</b><span>Bancada de 10 kW em laboratório</span></div><div class="lad" aria-label="TRL 2 a 4"><i class="">1</i><i class="now">2</i><i class="on">3</i><i class="on">4</i><i class="">5</i><i class="">6</i><i class="">7</i><i class="">8</i><i class="">9</i></div></div>
+<p class="note"><span class="k now"></span> início do projeto &nbsp; <span class="k on"></span> avanço no projeto &nbsp; <span class="k done"></span> já demonstrado. TRL 4: validado em laboratório. TRL 5: validado em ambiente relevante, aqui o vácuo térmico.</p></div>
 </div></section>
 
 <section class="band alt" id="objetivos"><div class="wrap">
 <h2>Objetivos SMART</h2>
 <div class="cards">
-<div class="card"><span class="n">O1 · mês 12</span><h3>Dimensionar</h3><p>Arquitetura térmica de 1 MW com menos de 1000 m² de radiador e radiadores com menos de 10 kg/kW.</p></div>
-<div class="card"><span class="n">O2 · mês 24</span><h3>Armazenar e reutilizar</h3><p>Reduzir em 15 % o pico de calor a rejeitar e cobrir com calor residual todo o aquecimento interno, sem aquecedores elétricos.</p></div>
-<div class="card"><span class="n">O3 · mês 33</span><h3>Controlar com IA</h3><p>Na bancada e em vácuo térmico, junções abaixo de 85 °C e menos 20 % de energia de bombagem face a um controlo PID.</p></div>
+<div class="card"><span class="n">O1 · mês 12</span><h3>Dimensionar</h3><p>Arquitetura térmica de 1 MW com área de radiador inferior a 1000 m², incluindo as cargas ambientais, e massa específica dos radiadores inferior a 10 kg/kW.</p></div>
+<div class="card"><span class="n">O2 · mês 24</span><h3>Armazenar e reutilizar</h3><p>Reduzir em 15 % o pico de calor a rejeitar e assegurar todo o aquecimento interno com calor residual, dispensando aquecedores elétricos.</p></div>
+<div class="card"><span class="n">O3 · mês 33</span><h3>Controlar com IA</h3><p>Na bancada e em vácuo térmico, manter as junções abaixo de 85 °C e reduzir em 20 % a energia de bombagem face a um controlo PID.</p></div>
 <div class="card"><span class="n">O4 · mês 36</span><h3>Avaliar e projetar</h3><p>Publicar a análise de ciclo de vida e um roteiro técnico até 2046.</p></div>
 </div>
 </div></section>
 
 <section class="band" id="plano"><div class="wrap">
 <h2>Plano de trabalhos</h2>
-<p class="lead">Seis pacotes de trabalho em 36 meses, com início previsto a 1 de fevereiro de 2027. A bancada de 10 kW testa o sistema completo em laboratório e o painel radiador de 2 kW, a escala que cabe numa câmara de vácuo térmico de dimensão média, é ensaiado em condições de espaço.</p>
+<p class="lead">Seis pacotes de trabalho ao longo de 36 meses, com início previsto a 1 de fevereiro de 2027. A bancada de 10 kW permite ensaiar o sistema completo em laboratório, enquanto o painel radiador de 2 kW, dimensionado para uma câmara de vácuo térmico de média dimensão, é ensaiado em condições representativas do espaço.</p>
 <div class="gantt">
 <div class="axis"><div></div><div><span>M0</span><span>M6</span><span>M12</span><span>M18</span><span>M24</span><span>M30</span><span>M36</span></div></div>
 <div id="rows"><div class="row"><span><b>WP1</b> Gestão e requisitos</span><div class="track" aria-label="WP1: meses 1 a 36"><b style="left:0.00%;width:100.00%;background:#8f9aa4"></b></div></div><div class="row"><span><b>WP2</b> Arquitetura térmica</span><div class="track" aria-label="WP2: meses 3 a 18"><b style="left:5.56%;width:44.44%;background:#3c4a5a"></b></div></div><div class="row"><span><b>WP3</b> Armazenamento e reutilização do calor</span><div class="track" aria-label="WP3: meses 7 a 24"><b style="left:16.67%;width:50.00%;background:#4b7a0c"></b></div></div><div class="row"><span><b>WP4</b> Gémeo digital e controlo por IA</span><div class="track" aria-label="WP4: meses 10 a 30"><b style="left:25.00%;width:58.33%;background:#79b51c"></b></div></div><div class="row"><span><b>WP5</b> Bancada de 10 kW, painel de 2 kW e ensaios</span><div class="track" aria-label="WP5: meses 18 a 33"><b style="left:47.22%;width:44.44%;background:#e27325"></b></div></div><div class="row"><span><b>WP6</b> Ciclo de vida, roteiro 2046 e divulgação</span><div class="track" aria-label="WP6: meses 1 a 36"><b style="left:0.00%;width:100.00%;background:#a9cf72"></b></div></div></div>
 </div>
 <div class="ms" id="ms"><div><strong>MS1 · jul 2027</strong>Requisitos do módulo de referência fechados</div><div><strong>MS2 · jan 2028</strong>Arquitetura térmica dimensionada</div><div><strong>MS3 · jul 2028</strong>Gémeo digital térmico validado</div><div><strong>MS4 · jan 2029</strong>Bancada de 10 kW e painel de 2 kW montados</div><div><strong>MS5 · out 2029</strong>Controlo autónomo validado em vácuo térmico</div><div><strong>MS6 · jan 2030</strong>Roteiro 2046 publicado</div></div>
+
+<h3 style="margin-top:32px">Principais riscos e planos de contingência</h3>
+<div class="risks">
+<div><b>Câmara de vácuo indisponível</b>Consulta de mercado no mês 12, reserva antecipada e identificação de uma segunda instalação europeia.</div>
+<div><b>Área de radiador acima da meta</b>Revisão da temperatura de operação e avaliação de uma bomba de calor que eleve a temperatura do radiador.</div>
+<div><b>Controlador por IA insuficiente</b>Recurso a um controlador preditivo clássico, validado no mesmo gémeo digital.</div>
+<div><b>Atrasos no fabrico</b>Margem de três meses entre a montagem e a campanha em vácuo e recurso a componentes comerciais.</div>
+</div>
 </div></section>
 
 <section class="band alt" id="impacto"><div class="wrap grid2">
 <div>
 <h2>Impacto</h2>
-<p><b>Ciência.</b> Dados experimentais sobre rejeição de calor à escala do megawatt em órbita, que hoje não existem.</p>
+<p><b>Ciência.</b> Dados experimentais, hoje inexistentes, sobre a rejeição de calor à escala do megawatt em órbita.</p>
 <p><b>Economia.</b> Tecnologia europeia num setor emergente, alinhada com a soberania digital estudada no projeto ASCEND.</p>
-<p><b>Ambiente.</b> Menos pressão sobre redes elétricas e água em Terra, mas só se o balanço de ciclo de vida for positivo. O projeto mede esse balanço em vez de o assumir.</p>
-<p><b>Aplicação imediata.</b> O controlo térmico por IA serve também os data centers terrestres.</p>
+<p><b>Ambiente.</b> Menor pressão sobre as redes elétricas e os recursos hídricos em Terra, desde que o balanço de ciclo de vida seja positivo. O projeto quantifica esse balanço, em vez de o presumir.</p>
+<p><b>Aplicação imediata.</b> O controlo térmico por IA é igualmente aplicável aos data centers terrestres.</p>
 </div>
 <div>
-<h3>Questões éticas que levamos a sério</h3>
-<p>Lixo espacial: plano de fim de vida com reentrada controlada desde o início.</p>
+<h3>Questões éticas</h3>
+<p>Lixo espacial: plano de fim de vida com reentrada controlada, previsto desde a conceção.</p>
 <p>Lançamentos: emissões avaliadas numa análise de ciclo de vida completa.</p>
-<p>Dados: controlo autónomo robusto a falhas e a ataques informáticos.</p>
+<p>Dados: controlo autónomo robusto perante falhas e ataques informáticos.</p>
 <p>Céu noturno: impacto de grandes superfícies refletoras na observação astronómica.</p>
 <h3 style="margin-top:22px">Divulgação</h3>
-<p>Dois artigos em acesso aberto, apresentações no ICES e no International Astronautical Congress, demonstrações públicas da bancada e do painel radiador e gémeo digital em software aberto.</p>
+<p>Dois artigos em acesso aberto, comunicações na International Conference on Environmental Systems e no International Astronautical Congress, demonstrações públicas da bancada e do painel radiador e disponibilização do gémeo digital em software aberto.</p>
 </div>
 </div></section>
 
 <section class="band" id="orcamento"><div class="wrap">
-<h2>Orçamento: 1,36 M€</h2>
-<p class="lead">Dentro do intervalo de 1 a 4 M€ do programa. Os salários seguem os valores de referência de 2026: investigador júnior no nível 33 da tabela remuneratória única, com 2408 € mensais, e bolsa de doutoramento da FCT, com cerca de 1310 € mensais. A câmara de vácuo térmico é alugada em vez de construída.</p>
+<h2>Orçamento: 1,34 M€</h2>
+<p class="lead">O orçamento está enquadrado no intervalo de 1 a 4 M€ definido pelo programa. As remunerações seguem os valores de referência em vigor em 2026, e a câmara de vácuo térmico é alugada a uma instalação existente, em vez de construída, o que reduz custos e riscos.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Rubrica</th><th class="num">Ano 1</th><th class="num">Ano 2</th><th class="num">Ano 3</th><th class="num">Total</th></tr></thead>
-<tbody id="bud"><tr><td>Recursos humanos</td><td class="num">135,9</td><td class="num">135,9</td><td class="num">135,9</td><td class="num"><b>407,7</b></td></tr><tr><td>Equipamento</td><td class="num">325,0</td><td class="num">15,0</td><td class="num">15,0</td><td class="num"><b>355,0</b></td></tr><tr><td>Materiais e componentes</td><td class="num">15,0</td><td class="num">70,0</td><td class="num">25,0</td><td class="num"><b>110,0</b></td></tr><tr><td>Eventos</td><td class="num">8,0</td><td class="num">15,0</td><td class="num">20,0</td><td class="num"><b>43,0</b></td></tr><tr><td>Outras despesas</td><td class="num">3,0</td><td class="num">47,5</td><td class="num">120,0</td><td class="num"><b>170,5</b></td></tr><tr><td>Custos indiretos (25 %)</td><td class="num">121,7</td><td class="num">70,8</td><td class="num">79,0</td><td class="num"><b>271,5</b></td></tr></tbody>
-<tfoot id="budf"><tr><td><b>Total</b></td><td class="num">608,6</td><td class="num">354,2</td><td class="num">394,9</td><td class="num"><b>1 357,8</b></td></tr></tfoot>
+<tbody id="bud"><tr><td>Recursos humanos</td><td class="num">118,4</td><td class="num">136,2</td><td class="num">141,3</td><td class="num"><b>395,9</b></td></tr><tr><td>Equipamento</td><td class="num">325,0</td><td class="num">15,0</td><td class="num">15,0</td><td class="num"><b>355,0</b></td></tr><tr><td>Materiais e componentes</td><td class="num">15,0</td><td class="num">70,0</td><td class="num">25,0</td><td class="num"><b>110,0</b></td></tr><tr><td>Eventos</td><td class="num">8,0</td><td class="num">15,0</td><td class="num">20,0</td><td class="num"><b>43,0</b></td></tr><tr><td>Outras despesas</td><td class="num">3,0</td><td class="num">47,5</td><td class="num">120,0</td><td class="num"><b>170,5</b></td></tr><tr><td>Custos indiretos (25 %)</td><td class="num">117,3</td><td class="num">70,9</td><td class="num">80,3</td><td class="num"><b>268,6</b></td></tr></tbody>
+<tfoot id="budf"><tr><td><b>Total</b></td><td class="num">586,8</td><td class="num">354,6</td><td class="num">401,6</td><td class="num"><b>1 343,0</b></td></tr></tfoot>
 </table></div>
-<p class="note">Valores em milhares de euros. Custos indiretos de 25 % sobre as despesas diretas. Pessoal contratado: dois investigadores júnior e três doutorandos, num total de 180 pessoas mês.</p>
+<p class="note">Valores em milhares de euros. Custos indiretos de 25 % sobre as despesas diretas. Pessoal a contratar: dois investigadores júnior, dois estudantes de doutoramento e um engenheiro de ensaios, num total de 160 pessoas mês. Valores de mercado a confirmar por cotações.</p>
+<ul class="basis">
+<li><b>Pessoal.</b> Dois investigadores júnior com 2408,11 € mensais, nível 33 da tabela remuneratória única, durante 36 meses. Dois estudantes de doutoramento com bolsa de cerca de 1310 € mensais, cabendo à universidade assegurar o quarto ano de cada tese. Um engenheiro de ensaios, técnico superior com 1762,31 € mensais, entre os meses 18 e 33.</li>
+<li><b>Equipamento.</b> Servidor com quatro processadores gráficos de classe data center (150 mil €), bancada de circuito bombeado (85 mil €), instrumentação (45 mil €), câmara climática (30 mil €) e licenças de software (45 mil €).</li>
+<li><b>Materiais.</b> Painel radiador de 2 kW com revestimento de alta emissividade, tubos de calor, PCM e placas frias.</li>
+<li><b>Ensaios.</b> 40 dias de câmara de vácuo térmico alugada, a cerca de 3000 € por dia. Instalações universitárias para satélites pequenos cobram a partir de 1350 € por dia.</li>
+<li><b>Outros.</b> Ensaio de vibração, análise de ciclo de vida, publicações em acesso aberto, pedido de patente e auditoria.</li>
+</ul>
 </div></section>
 
 <section class="band alt" id="equipa"><div class="wrap">
 <h2>Equipa</h2>
-<p class="lead">Grupo 12 de Seminários em Engenharia Mecânica, Universidade de Aveiro. Cada pacote de trabalho tem um responsável e um corresponsável, para que nenhuma decisão dependa de uma só pessoa.</p>
-<div class="team" id="team"><div><strong>Daniel Silva</strong><span>N.º Mec. 92383</span><br><em>WP1 Gestão e requisitos</em><span style="display:block;margin-top:4px">Corresponsável do WP4</span></div><div><strong>Francisca Neto</strong><span>N.º Mec. 113539</span><br><em>WP2 Arquitetura térmica</em><span style="display:block;margin-top:4px">Corresponsável do WP3</span></div><div><strong>Francisco Reis</strong><span>N.º Mec. 108476</span><br><em>WP3 Armazenamento e reutilização do calor</em><span style="display:block;margin-top:4px">Corresponsável do WP5</span></div><div><strong>Gustavo Brandão</strong><span>N.º Mec. 108477</span><br><em>WP4 Gémeo digital e controlo por IA</em><span style="display:block;margin-top:4px">Corresponsável do WP6</span></div><div><strong>João Almeida</strong><span>N.º Mec. 104221</span><br><em>WP5 Bancada, protótipo e ensaios</em><span style="display:block;margin-top:4px">Corresponsável do WP2</span></div><div><strong>Miguel Costa</strong><span>N.º Mec. 107619</span><br><em>WP6 Ciclo de vida, roteiro e divulgação</em><span style="display:block;margin-top:4px">Corresponsável do WP1</span></div></div>
+<p class="lead">Grupo 12 de Seminários em Engenharia Mecânica, Universidade de Aveiro. Cada pacote de trabalho conta com um responsável e um corresponsável, de modo que nenhuma decisão dependa de uma única pessoa.</p>
+<div class="team" id="team"><div><strong>Daniel Silva</strong><span>N.º Mec. 92383</span><br><em>WP1 Gestão e requisitos</em><span style="display:block;margin-top:4px">Corresponsável do WP4</span></div><div><strong>Francisca Neto</strong><span>N.º Mec. 113539</span><br><em>WP2 Arquitetura térmica</em><span style="display:block;margin-top:4px">Corresponsável do WP3</span></div><div><strong>Francisco Reis</strong><span>N.º Mec. 108476</span><br><em>WP3 Armazenamento e reutilização do calor</em><span style="display:block;margin-top:4px">Corresponsável do WP5</span></div><div><strong>Gustavo Brandão</strong><span>N.º Mec. 108477</span><br><em>WP4 Gémeo digital e controlo por IA</em><span style="display:block;margin-top:4px">Corresponsável do WP6</span></div><div><strong>João Almeida</strong><span>N.º Mec. 104221</span><br><em>WP5 Bancada, painel radiador e ensaios</em><span style="display:block;margin-top:4px">Corresponsável do WP2</span></div><div><strong>Miguel Costa</strong><span>N.º Mec. 107619</span><br><em>WP6 Ciclo de vida, roteiro e divulgação</em><span style="display:block;margin-top:4px">Corresponsável do WP1</span></div></div>
 <h3 style="margin-top:32px">Afetação do pessoal por pacote de trabalho</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Pessoal a contratar</th><th class="num">WP1</th><th class="num">WP2</th><th class="num">WP3</th><th class="num">WP4</th><th class="num">WP5</th><th class="num">WP6</th><th class="num">Total</th></tr></thead><tbody><tr><td>Investigador júnior A, transferência de calor</td><td class="num"></td><td class="num">18</td><td class="num">6</td><td class="num"></td><td class="num">12</td><td class="num"></td><td class="num"><b>36</b></td></tr><tr><td>Investigador júnior B, controlo e IA</td><td class="num">6</td><td class="num"></td><td class="num"></td><td class="num">24</td><td class="num"></td><td class="num">6</td><td class="num"><b>36</b></td></tr><tr><td>Doutorando 1, radiadores e ensaios em vácuo</td><td class="num"></td><td class="num">12</td><td class="num"></td><td class="num"></td><td class="num">24</td><td class="num"></td><td class="num"><b>36</b></td></tr><tr><td>Doutorando 2, armazenamento térmico</td><td class="num"></td><td class="num"></td><td class="num">26</td><td class="num"></td><td class="num">10</td><td class="num"></td><td class="num"><b>36</b></td></tr><tr><td>Doutorando 3, gémeo digital</td><td class="num">6</td><td class="num"></td><td class="num"></td><td class="num">20</td><td class="num"></td><td class="num">10</td><td class="num"><b>36</b></td></tr></tbody><tfoot><tr><td>Total (pessoas mês)</td><td class="num">12</td><td class="num">30</td><td class="num">32</td><td class="num">44</td><td class="num">46</td><td class="num">16</td><td class="num">180</td></tr></tfoot></table></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Pessoal a contratar</th><th class="num">WP1</th><th class="num">WP2</th><th class="num">WP3</th><th class="num">WP4</th><th class="num">WP5</th><th class="num">WP6</th><th class="num">Total</th></tr></thead><tbody><tr><td>Investigador júnior A, transferência de calor</td><td class="num"></td><td class="num">18</td><td class="num">6</td><td class="num"></td><td class="num">12</td><td class="num"></td><td class="num"><b>36</b></td></tr><tr><td>Investigador júnior B, controlo e IA</td><td class="num">6</td><td class="num"></td><td class="num"></td><td class="num">24</td><td class="num"></td><td class="num">6</td><td class="num"><b>36</b></td></tr><tr><td>Estudante de doutoramento 1, radiadores e PCM</td><td class="num"></td><td class="num">12</td><td class="num">20</td><td class="num"></td><td class="num">4</td><td class="num"></td><td class="num"><b>36</b></td></tr><tr><td>Estudante de doutoramento 2, gémeo digital</td><td class="num">6</td><td class="num"></td><td class="num"></td><td class="num">20</td><td class="num"></td><td class="num">10</td><td class="num"><b>36</b></td></tr><tr><td>Engenheiro de ensaios, meses 18 a 33</td><td class="num"></td><td class="num"></td><td class="num">2</td><td class="num"></td><td class="num">14</td><td class="num"></td><td class="num"><b>16</b></td></tr></tbody><tfoot><tr><td>Total (pessoas mês)</td><td class="num">12</td><td class="num">30</td><td class="num">28</td><td class="num">44</td><td class="num">30</td><td class="num">16</td><td class="num">160</td></tr></tfoot></table></div>
 </div></section>
 
 <section class="band" id="referencias"><div class="wrap">
@@ -269,6 +306,9 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 <li>SAE 951651 (1995). <a href="https://saemobilus.sae.org/papers/space-station-heat-rejection-subsystem-radiator-assembly-design-development-951651">Space Station Heat Rejection Subsystem Radiator Assembly</a>.</li>
 <li>Goncharov et al. (2001). <a href="https://doi.org/10.4271/2001-01-2194">1500 W Deployable Radiator with Loop Heat Pipe</a>. SAE.</li>
 <li>Evans e Gao (2016). <a href="https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/">DeepMind AI reduces Google data centre cooling bill by 40%</a>.</li>
+<li>NOVA FCT (2026). <a href="https://www.fct.unl.pt/sites/default/files/documentos/concursos/aviso_inv.jun_.6.2026.pdf">Aviso de contratação de investigador júnior, nível 33 da TRU</a>.</li>
+<li>European Funding Guide (2026). <a href="https://www.european-funding-guide.eu/pt/node/74166">Bolsas de doutoramento da FCT</a>.</li>
+<li>UPC NanoSat Lab (2026). <a href="https://nanosatlab.upc.edu/en/facilities-folder">Tarifas de utilização das instalações de ensaio</a>.</li>
 </ol>
 </div></section>
 
@@ -282,18 +322,20 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 const $=id=>document.getElementById(id);
 const fmt=(x,d=0)=>x.toLocaleString('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d});
 const SIG=5.670374e-8;let faces=2;
-const t=$('t'),e=$('e'),q=$('q');
+const t=$('t'),e=$('e'),q=$('q'),g=$('g');
 function calc(){
- const T=+t.value,E=+e.value,Q=+q.value*1e6;
- const A=Q/(faces*E*SIG*T**4), base=1e6/(0.9*SIG*300**4)*(+q.value);
- $('tv').textContent=T+' K ('+fmt(T-273.15)+' °C)';$('ev').textContent=fmt(E,2);$('qv').textContent=fmt(+q.value,1)+' MW';
+ const T=+t.value,E=+e.value,Q=+q.value*1e6,G=+g.value;
+ const net=E*SIG*T**4-G;
+ $('tv').textContent=T+' K ('+fmt(T-273.15)+' °C)';$('ev').textContent=fmt(E,2);$('qv').textContent=fmt(+q.value,1)+' MW';$('gv').textContent=G+' W/m²';
+ if(net<=0){$('area').innerHTML='Impossível';$('eq').textContent='A esta temperatura o radiador absorve mais calor do que emite.';$('bars').innerHTML='';return}
+ const A=Q/(faces*net), base=1e6/(0.9*SIG*300**4)*(+q.value);
  $('area').innerHTML=fmt(A)+' <small>m²</small>';
  $('eq').textContent=fmt(A/(+q.value))+' m² por MW, cerca de '+fmt(A/7140,1)+' campos de futebol';
  const mx=Math.max(A,base);
  const rows=[['Referência',base,''],['Esta configuração',A,'me'],['Meta ORBITHERM',1000*(+q.value),'me']];
  $('bars').innerHTML=rows.map(([n,v,c])=>`<div class="bar ${c}"><span>${n}</span><i><b style="width:${Math.max(2,v/mx*100)}%"></b></i><span>${fmt(v)} m²</span></div>`).join('');
 }
-[t,e,q].forEach(x=>x.addEventListener('input',calc));
+[t,e,q,g].forEach(x=>x.addEventListener('input',calc));
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{faces=+b.dataset.f;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()}));
 calc();
 
