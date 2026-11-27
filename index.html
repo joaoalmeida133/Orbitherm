@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBITHERM | Grupo 12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: engenharia confiante, clara, sem exageros, para avaliadores externos
+   IDEA: a página comporta-se como a ficha técnica de uma missão espacial
+   PICTURE: o módulo orbital desenhado, com painéis solares, núcleo e radiadores a irradiar calor
+   COLOUR and TYPE: espaço profundo e verde SEM, laranja do calor como acento, Archivo + Inter
+   LAYOUT: herói em banda escura, depois bandas claras com figuras, calculadora interativa, plano e equipa */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f0,#0b1016);--ink:light-dark(#121820,#e8ede4);--mute:light-dark(#4d5863,#a3aeb7);
+--card:light-dark(#ffffff,#141c25);--line:light-dark(#d9ded6,#263241);
+--green:#79b51c;--greenInk:light-dark(#4b7a0c,#a6dd4a);--heat:#e27325;--heatInk:light-dark(#b4540f,#f39a52);
+--space:#0a1019;--space2:#152233}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--greenInk)}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute);max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--space) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #22303f}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);overflow-x:auto}
+nav b{font-family:Archivo,Inter,sans-serif;color:#fff;letter-spacing:.02em;flex:none}
+nav a{color:#c7d2db;text-decoration:none;font-size:14px;flex:none;padding:10px 2px}
+nav a:hover,nav a:focus-visible{color:#b9ec63}
+.hero{background:radial-gradient(1200px 600px at 75% 30%,var(--space2),var(--space) 70%);color:#eef3ea;padding-top:clamp(36px,5vw,72px)}
+.hero .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}
+.hero h1 span{display:block;font-size:.42em;font-weight:500;color:#b9ec63;margin-bottom:12px}
+.hero p{color:#c4ced6;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{border:1px solid #33465a;border-radius:99px;padding:6px 12px;font-size:14px;color:#dce6ee}
+.art{aspect-ratio:16/11;width:100%}
+.art svg{width:100%;height:100%;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#22303f;border-top:1px solid #22303f;margin-top:clamp(28px,4vw,48px)}
+.stats div{background:var(--space);padding:20px 16px}
+.stats strong{display:block;font:800 clamp(26px,3.2vw,38px)/1.05 Archivo,Inter,sans-serif;color:#fff;white-space:nowrap}
+.stats small{color:#a9b5bf;font-size:14px;line-height:1.4;display:block;margin-top:6px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card .n{font:800 15px Archivo,Inter,sans-serif;color:var(--greenInk);margin-bottom:8px;display:block}
+.card p{color:var(--mute);margin:0;font-size:15.5px}
+.alt{background:light-dark(#e8ede3,#101821)}
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);margin-top:24px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+label output{float:right;font-weight:500;color:var(--greenInk)}
+input[type=range]{width:100%;height:44px;accent-color:var(--green)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#10200a}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--heat);outline-offset:2px}
+.result{display:flex;flex-direction:column;justify-content:center}
+.big{font:800 clamp(44px,7vw,76px)/1 Archivo,Inter,sans-serif;color:var(--greenInk);white-space:nowrap}
+.big small{font-size:.38em;font-weight:600;color:var(--mute)}
+.bars{margin-top:20px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--line)}
+.bar i b{display:block;height:100%;border-radius:7px;background:var(--heat);transition:width .3s}
+.bar.me i b{background:var(--green)}
+.bar span:last-child{text-align:right;white-space:nowrap;color:var(--mute)}
+.note{font-size:13.5px;color:var(--mute);margin-top:14px}
+.gantt{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px clamp(12px,2vw,24px)}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.row:last-child{border:0}
+.track{position:relative;height:16px;background:light-dark(#eef1eb,#0f161e);border-radius:8px}
+.track b{position:absolute;top:0;bottom:0;border-radius:8px}
+.axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;font-size:13px;color:var(--mute)}
+.axis div:last-child{display:flex;justify-content:space-between}
+.ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+.ms div{border-left:3px solid var(--heat);padding:4px 0 4px 12px;font-size:14.5px}
+.ms strong{display:block;font-family:Archivo,Inter,sans-serif;color:var(--heatInk)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:20px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:Archivo,Inter,sans-serif;font-size:14px;color:var(--mute);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:24px}
+.team div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.team strong{display:block;font-family:Archivo,Inter,sans-serif;font-size:17px}
+.team span{font-size:14px;color:var(--mute)}
+.team em{display:inline-block;margin-top:10px;font-style:normal;font-size:13px;font-weight:600;color:var(--greenInk)}
+ol.refs{padding-left:1.3em;font-size:14.5px;color:var(--mute)}
+ol.refs li{margin-bottom:8px}
+footer{background:var(--space);color:#a9b5bf;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.hero .hg,.grid2,.calc{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.row,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 5.5em}table{font-size:13px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){.wave{animation:none!important}.bar i b{transition:none}}
+.wave{animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:.85}}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav aria-label="Secções"><div class="wrap">
+<b>ORBITHERM</b>
+<a href="#problema">Problema</a><a href="#solucao">Solução</a><a href="#calculadora">Calculadora</a><a href="#objetivos">Objetivos</a><a href="#plano">Plano</a><a href="#impacto">Impacto</a><a href="#orcamento">Orçamento</a><a href="#equipa">Equipa</a><a href="#referencias">Referências</a>
+</div></nav>
+
+<header class="band hero">
+<div class="wrap hg">
+<div>
+<h1><span>Projeto de investigação e inovação · Grupo 12 · SEM 2026/2027</span>Um módulo térmico autónomo para data centers orbitais de IA</h1>
+<p>No espaço há energia solar quase contínua, mas não há ar para arrefecer. Todo o calor dos processadores tem de sair por radiação. O ORBITHERM dimensiona, testa e controla com IA o sistema térmico de um módulo de referência de 1 MW.</p>
+<div class="chips"><span>36 meses</span><span>Protótipo de 10 kW em vácuo térmico</span><span>TRL 2 a 3 → TRL 4 a 5</span><span>2,225 M€</span></div>
+</div>
+<div class="art" role="img" aria-label="Ilustração do módulo orbital: painéis solares à esquerda, núcleo de computação ao centro e radiadores à direita a emitir calor para o espaço, com a Terra em baixo">
+<svg viewBox="0 0 640 440">
+<defs>
+<radialGradient id="earth" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#3b7bb8"/><stop offset=".6" stop-color="#18406a"/><stop offset="1" stop-color="#0a1a2c"/></radialGradient>
+<linearGradient id="rad" x1="0" x2="1"><stop offset="0" stop-color="#e27325"/><stop offset=".55" stop-color="#c9d94a"/><stop offset="1" stop-color="#79b51c"/></linearGradient>
+<linearGradient id="core" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a5c"/><stop offset="1" stop-color="#1b2633"/></linearGradient>
+<pattern id="cells" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#1c3f7a"/><rect x="1" y="1" width="12" height="12" fill="#2a5aa8"/></pattern>
+</defs>
+<g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="1.2"/><circle cx="120" cy="90" r="1"/><circle cx="210" cy="30" r="1.4"/><circle cx="560" cy="50" r="1.1"/><circle cx="600" cy="140" r="1"/><circle cx="330" cy="60" r="1"/><circle cx="470" cy="20" r="1.3"/><circle cx="80" cy="200" r="1"/><circle cx="20" cy="300" r="1.2"/></g>
+<ellipse cx="320" cy="560" rx="520" ry="190" fill="url(#earth)"/>
+<ellipse cx="320" cy="560" rx="520" ry="190" fill="none" stroke="#8cc8ff" stroke-opacity=".35" stroke-width="6"/>
+<line x1="40" y1="200" x2="600" y2="200" stroke="#8796a6" stroke-width="5"/>
+<g><rect x="40" y="132" width="168" height="56" fill="url(#cells)" stroke="#9fb3c8" stroke-width="1.5"/><rect x="40" y="212" width="168" height="56" fill="url(#cells)" stroke="#9fb3c8" stroke-width="1.5"/>
+<line x1="124" y1="188" x2="124" y2="212" stroke="#8796a6" stroke-width="4"/></g>
+<rect x="250" y="160" width="104" height="80" rx="8" fill="url(#core)" stroke="#5b6e82" stroke-width="2"/>
+<g fill="#79b51c"><rect x="266" y="176" width="18" height="10" rx="2"/><rect x="292" y="176" width="18" height="10" rx="2"/><rect x="318" y="176" width="18" height="10" rx="2"/><rect x="266" y="196" width="18" height="10" rx="2" opacity=".6"/><rect x="292" y="196" width="18" height="10" rx="2"/><rect x="318" y="196" width="18" height="10" rx="2" opacity=".6"/></g>
+<rect x="262" y="216" width="80" height="12" rx="3" fill="#e27325" opacity=".85"/>
+<g stroke="#e27325" stroke-width="3" fill="none"><path d="M354 186 H400"/><path d="M354 214 H400"/></g>
+<g><rect x="400" y="110" width="200" height="72" rx="3" fill="url(#rad)" opacity=".95"/><rect x="400" y="218" width="200" height="72" rx="3" fill="url(#rad)" opacity=".95"/>
+<g stroke="#0a1019" stroke-opacity=".25"><path d="M440 110v72M480 110v72M520 110v72M560 110v72M440 218v72M480 218v72M520 218v72M560 218v72"/></g></g>
+<g class="wave" stroke="#f39a52" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M430 96 q10 -14 20 0 t20 0"/><path d="M510 96 q10 -14 20 0 t20 0"/><path d="M470 76 q10 -14 20 0 t20 0"/><path d="M430 306 q10 14 20 0 t20 0"/><path d="M510 306 q10 14 20 0 t20 0"/></g>
+<g font-family="Inter,sans-serif" font-size="15" fill="#e8ede4" font-weight="600">
+<text x="40" y="118">Energia solar</text><text x="250" y="148">Computação IA</text><text x="436" y="342">Radiadores 320 a 350 K</text></g>
+</svg>
+</div>
+</div>
+<div class="wrap stats">
+<div><strong>945 TWh</strong><small>consumo previsto dos data centers em 2030, contra 415 TWh em 2024</small></div>
+<div><strong>2420 m²</strong><small>de radiador por MW numa face a 300 K</small></div>
+<div><strong>70 kW</strong><small>capacidade de rejeição de calor da Estação Espacial Internacional</small></div>
+<div><strong>&lt; 1000 m²</strong><small>meta do ORBITHERM por MW rejeitado</small></div>
+</div>
+</header>
+
+<section class="band" id="problema"><div class="wrap grid2">
+<div>
+<h2>O problema: o calor não tem para onde ir</h2>
+<p class="lead">A inteligência artificial está a duplicar o consumo elétrico dos data centers. A Agência Internacional de Energia projeta cerca de 945 TWh em 2030, pouco mais do que o consumo atual do Japão.</p>
+<p>Por isso, a Comissão Europeia, a Google e empresas como a Starcloud estudam levar a computação para órbita, onde a energia solar é quase contínua e não é preciso água para arrefecer.</p>
+</div>
+<div>
+<h3>Mas no vácuo não há convecção</h3>
+<p>O calor só sai por radiação, e a área de radiador cresce depressa com a potência. Hoje, a maior instalação em órbita, a Estação Espacial Internacional, rejeita até 70 kW. Um módulo de 1 MW precisa de cerca de catorze vezes mais.</p>
+<p>A gestão térmica já limita as primeiras demonstrações: o satélite de teste da Google, lançado em 2026, só corre o modelo de IA em períodos de 15 minutos por causa do calor.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="solucao"><div class="wrap">
+<h2>A solução: quatro ideias num só módulo</h2>
+<p class="lead">O ORBITHERM integra num sistema à escala do megawatt tecnologias que hoje existem de forma isolada.</p>
+<div class="cards">
+<div class="card"><span class="n">Arrefecer na origem</span><h3>Placas frias e circuito bombeado</h3><p>O fluido retira o calor diretamente dos processadores e mantém as junções abaixo de 85 °C.</p></div>
+<div class="card"><span class="n">Radiar mais quente</span><h3>Radiadores de duas faces a 320 a 350 K</h3><p>A potência radiada cresce com a quarta potência da temperatura. A área desce para 650 a 930 m² por MW.</p></div>
+<div class="card"><span class="n">Guardar o calor</span><h3>Armazenamento com PCM</h3><p>Materiais de mudança de fase absorvem picos de carga e o calor é reutilizado para aquecer baterias e componentes.</p></div>
+<div class="card"><span class="n">Decidir com IA</span><h3>Controlo autónomo</h3><p>Um controlador preditivo, treinado num gémeo digital, coordena carga computacional, caudais e temperatura.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="calculadora"><div class="wrap">
+<h2>Experimente: quanto radiador é preciso?</h2>
+<p class="lead">Lei de Stefan Boltzmann, A = Q / (n · ε · σ · T⁴), sem cargas solares nem albedo. Mude a temperatura e veja porque é que radiar mais quente é a chave do projeto.</p>
+<div class="calc">
+<div>
+<label for="t">Temperatura do radiador <output id="tv"></output></label>
+<input id="t" type="range" min="280" max="400" step="1" value="330">
+<label for="e">Emissividade <output id="ev"></output></label>
+<input id="e" type="range" min="0.70" max="0.95" step="0.01" value="0.90">
+<label for="q">Calor a rejeitar <output id="qv"></output></label>
+<input id="q" type="range" min="0.1" max="10" step="0.1" value="1">
+<label id="fl">Faces radiantes</label>
+<div class="seg" role="group" aria-labelledby="fl"><button type="button" data-f="1" aria-pressed="false">1 face</button><button type="button" data-f="2" aria-pressed="true">2 faces</button></div>
+</div>
+<div class="result" aria-live="polite">
+<div class="big" id="area"></div>
+<p id="eq" style="margin-top:8px;color:var(--mute)"></p>
+<div class="bars" id="bars"></div>
+<p class="note">Referência: 1 MW, uma face a 300 K, ε = 0,9. Um campo de futebol tem cerca de 7140 m².</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="objetivos"><div class="wrap">
+<h2>Objetivos SMART</h2>
+<div class="cards">
+<div class="card"><span class="n">O1 · mês 12</span><h3>Dimensionar</h3><p>Arquitetura térmica de 1 MW com menos de 1000 m² de radiador e menos de 8 kg/kW de massa específica.</p></div>
+<div class="card"><span class="n">O2 · mês 24</span><h3>Armazenar e reutilizar</h3><p>Reduzir em 15 % o pico de calor a rejeitar e reaproveitar pelo menos 10 % do calor em funções internas.</p></div>
+<div class="card"><span class="n">O3 · mês 33</span><h3>Controlar com IA</h3><p>Em vácuo térmico, junções abaixo de 85 °C e menos 20 % de energia de bombagem face a um controlo PID.</p></div>
+<div class="card"><span class="n">O4 · mês 36</span><h3>Avaliar e projetar</h3><p>Publicar a análise de ciclo de vida e um roteiro técnico até 2046.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="plano"><div class="wrap">
+<h2>Plano de trabalhos</h2>
+<p class="lead">Seis pacotes de trabalho em 36 meses, com início previsto a 1 de fevereiro de 2027.</p>
+<div class="gantt">
+<div class="axis"><div></div><div><span>M0</span><span>M6</span><span>M12</span><span>M18</span><span>M24</span><span>M30</span><span>M36</span></div></div>
+<div id="rows"></div>
+</div>
+<div class="ms" id="ms"></div>
+</div></section>
+
+<section class="band alt" id="impacto"><div class="wrap grid2">
+<div>
+<h2>Impacto</h2>
+<p><b>Ciência.</b> Dados experimentais sobre rejeição de calor à escala do megawatt em órbita, que hoje não existem.</p>
+<p><b>Economia.</b> Tecnologia europeia num setor emergente, alinhada com a soberania digital estudada no projeto ASCEND.</p>
+<p><b>Ambiente.</b> Menos pressão sobre redes elétricas e água em Terra, mas só se o balanço de ciclo de vida for positivo. O projeto mede esse balanço em vez de o assumir.</p>
+<p><b>Aplicação imediata.</b> O controlo térmico por IA serve também os data centers terrestres.</p>
+</div>
+<div>
+<h3>Questões éticas que levamos a sério</h3>
+<p>Lixo espacial: plano de fim de vida com reentrada controlada desde o início.</p>
+<p>Lançamentos: emissões avaliadas numa análise de ciclo de vida completa.</p>
+<p>Dados: controlo autónomo robusto a falhas e a ataques informáticos.</p>
+<p>Céu noturno: impacto de grandes superfícies refletoras na observação astronómica.</p>
+<h3 style="margin-top:22px">Divulgação</h3>
+<p>Dois artigos em acesso aberto, apresentações no ICES e no International Astronautical Congress, demonstrações públicas do protótipo e gémeo digital em software aberto.</p>
+</div>
+</div></section>
+
+<section class="band" id="orcamento"><div class="wrap">
+<h2>Orçamento: 2,225 M€</h2>
+<p class="lead">Dentro do intervalo de 1 a 4 M€ do programa. O equipamento principal é adquirido no primeiro ano.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Rubrica</th><th class="num">Ano 1</th><th class="num">Ano 2</th><th class="num">Ano 3</th><th class="num">Total</th></tr></thead>
+<tbody id="bud"></tbody>
+<tfoot id="budf"></tfoot>
+</table></div>
+<p class="note">Valores em milhares de euros. Custos indiretos de 25 % sobre as despesas diretas.</p>
+</div></section>
+
+<section class="band alt" id="equipa"><div class="wrap">
+<h2>Equipa</h2>
+<p class="lead">Grupo 12 de Seminários em Engenharia Mecânica, Universidade de Aveiro. Um responsável por pacote de trabalho.</p>
+<div class="team" id="team"></div>
+</div></section>
+
+<section class="band" id="referencias"><div class="wrap">
+<h2>Referências</h2>
+<ol class="refs">
+<li>IEA (2025). <a href="https://www.iea.org/reports/energy-and-ai">Energy and AI</a>. International Energy Agency, Paris.</li>
+<li>Thales Alenia Space (2024). <a href="https://www.thalesaleniaspace.com/en/press-releases/thales-alenia-space-reveals-results-ascend-feasibility-study-space-data-centers-0">Resultados do estudo de viabilidade ASCEND</a>.</li>
+<li>Comissão Europeia (2024). <a href="https://cordis.europa.eu/project/id/101082517/reporting">ASCEND, projeto Horizon Europe 101082517</a>. CORDIS.</li>
+<li>Google Research (2025). <a href="https://arxiv.org/abs/2511.19468">Towards a future space based, highly scalable AI infrastructure system design</a>. arXiv.</li>
+<li>NPR (2026). <a href="https://www.opb.org/article/2026/10/01/google-launches-project-suncatcher-a-step-towards-ai-data-centers-in-space/">Google launches Project Suncatcher</a>.</li>
+<li>Data Center Frontier (2025). <a href="https://www.datacenterfrontier.com/site-selection/article/55337494/starcloud-launches-orbital-ai-data-center-with-nvidia-h100-gpu">Starcloud launches orbital AI data center with NVIDIA H100</a>.</li>
+<li>SAE 951651 (1995). <a href="https://saemobilus.sae.org/papers/space-station-heat-rejection-subsystem-radiator-assembly-design-development-951651">Space Station Heat Rejection Subsystem Radiator Assembly</a>.</li>
+<li>Goncharov et al. (2001). <a href="https://doi.org/10.4271/2001-01-2194">1500 W Deployable Radiator with Loop Heat Pipe</a>. SAE.</li>
+<li>Evans e Gao (2016). <a href="https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/">DeepMind AI reduces Google data centre cooling bill by 40%</a>.</li>
+</ol>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<span>ORBITHERM · Grupo 12 · Seminários em Engenharia Mecânica 2026/2027</span>
+<span>Departamento de Engenharia Mecânica, Universidade de Aveiro</span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(x,d=0)=>x.toLocaleString('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const SIG=5.670374e-8;let faces=2;
+const t=$('t'),e=$('e'),q=$('q');
+function calc(){
+ const T=+t.value,E=+e.value,Q=+q.value*1e6;
+ const A=Q/(faces*E*SIG*T**4), base=1e6/(0.9*SIG*300**4)*(+q.value);
+ $('tv').textContent=T+' K ('+fmt(T-273.15)+' °C)';$('ev').textContent=fmt(E,2);$('qv').textContent=fmt(+q.value,1)+' MW';
+ $('area').innerHTML=fmt(A)+' <small>m²</small>';
+ $('eq').textContent=fmt(A/(+q.value))+' m² por MW, cerca de '+fmt(A/7140,1)+' campos de futebol';
+ const mx=Math.max(A,base);
+ const rows=[['Referência',base,''],['Esta configuração',A,'me'],['Meta ORBITHERM',1000*(+q.value),'me']];
+ $('bars').innerHTML=rows.map(([n,v,c])=>`<div class="bar ${c}"><span>${n}</span><i><b style="width:${Math.max(2,v/mx*100)}%"></b></i><span>${fmt(v)} m²</span></div>`).join('');
+}
+[t,e,q].forEach(x=>x.addEventListener('input',calc));
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{faces=+b.dataset.f;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()}));
+calc();
+
+const C={WP1:'#8f9aa4',WP2:'#3c4a5a',WP3:'#4b7a0c',WP4:'#79b51c',WP5:'#e27325',WP6:'#a9cf72'};
+const tasks=[['WP1','Gestão e requisitos',1,36],['WP2','Arquitetura térmica',3,18],['WP3','Armazenamento e reutilização do calor',7,24],['WP4','Gémeo digital e controlo por IA',10,30],['WP5','Protótipo de 10 kW e ensaios em vácuo',18,33],['WP6','Ciclo de vida, roteiro 2046 e divulgação',1,36]];
+$('rows').innerHTML=tasks.map(([w,n,a,b])=>`<div class="row"><span><b>${w}</b> ${n}</span><div class="track" aria-label="${w}: meses ${a} a ${b}"><b style="left:${(a-1)/36*100}%;width:${(b-a+1)/36*100}%;background:${C[w]}"></b></div></div>`).join('');
+const ms=[['MS1 · jul 2027','Requisitos do módulo fechados'],['MS2 · jan 2028','Arquitetura térmica dimensionada'],['MS3 · jul 2028','Gémeo digital validado'],['MS4 · jan 2029','Protótipo de 10 kW montado'],['MS5 · out 2029','Controlo autónomo validado em vácuo'],['MS6 · jan 2030','Roteiro 2046 publicado']];
+$('ms').innerHTML=ms.map(([a,b])=>`<div><strong>${a}</strong>${b}</div>`).join('');
+
+const bud=[['Recursos humanos',[180,220,220]],['Equipamento',[525,95,45]],['Materiais e componentes',[30,180,60]],['Eventos',[15,25,35]],['Outras despesas',[20,60,70]]];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const sub=[0,1,2].map(i=>sum(bud.map(r=>r[1][i])));const ind=sub.map(x=>x*.25);const tot=sub.map((x,i)=>x+ind[i]);
+const tr=(n,v)=>`<tr><td>${n}</td>${v.map(x=>`<td class="num">${fmt(x,1)}</td>`).join('')}<td class="num">${fmt(sum(v),1)}</td></tr>`;
+$('bud').innerHTML=bud.map(([n,v])=>tr(n,v)).join('')+tr('Custos indiretos (25 %)',ind);
+$('budf').innerHTML=tr('Total',tot);
+
+const team=[['Daniel Silva','92383','Coordenação · WP1'],['Francisca Neto','113539','Arquitetura térmica · WP2'],['Francisco Reis','108476','Reutilização de calor · WP3'],['Gustavo Brandão','108477','Controlo por IA · WP4'],['João Almeida','104221','Protótipo e ensaios · WP5'],['Miguel Costa','107619','Sustentabilidade · WP6']];
+$('team').innerHTML=team.map(([n,m,r])=>`<div><strong>${n}</strong><span>N.º Mec. ${m}</span><br><em>${r}</em></div>`).join('');
+}
+</script>
+</body>
+</html>
